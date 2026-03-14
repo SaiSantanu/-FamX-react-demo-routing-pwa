@@ -1,0 +1,279 @@
+                                 React Important Notes
+1. Functional Components
+A Functional Component is a JavaScript function that returns JSX.
+
+Example concept:
+function Check(props)
+{
+return <h1>{props.name}</h1>
+}
+
+Key Points:
+
+Simple JavaScript function
+
+Returns JSX
+
+Uses React Hooks (useState, useEffect)
+
+Modern React prefers functional components over class components
+
+2. Props in React
+Props means Properties.
+
+Used to pass data from a parent component to a child component.
+
+Example concept:
+
+Parent component sends data
+<Check name="Alice" age={25} />
+
+Child component receives data
+props.name
+props.age
+
+Important Rules:
+
+* Props are read-only
+* Cannot modify props inside child
+* Used for component communication
+
+3. React Hooks
+Hooks allow functional components to use state and lifecycle features.
+
+Important Hooks:
+
+* useState
+* useEffect
+
+4. useState Hook
+useState is used to store and manage state.
+
+Example concept:
+
+const [count, setCount] = useState(0)
+
+Meaning:
+count = current value
+setCount = function to update value
+0 = initial value
+
+Updating state example:
+setCount(count + 1)
+
+
+5. useEffect Hook
+
+useEffect handles side effects such as:
+
+API calls
+
+lifecycle events
+
+DOM updates
+
+timers
+
+Three Types:
+
+Component Mount (runs once)
+
+useEffect(() => {
+console.log("Mounted")
+}, [])
+
+Component Update
+
+useEffect(() => {
+console.log("Updated")
+}, [count])
+
+Every Render
+
+useEffect(() => {
+console.log("Runs every render")
+})
+
+6. Component Lifecycle (Class)
+
+Important Lifecycle Methods:
+
+componentDidMount()
+Runs after component renders first time
+
+componentDidUpdate()
+Runs after component updates
+
+componentWillUnmount()
+Runs before component is removed
+
+7. Functional Lifecycle Equivalent
+
+Class Lifecycle → Hook Equivalent
+
+componentDidMount → useEffect(() => {}, [])
+
+componentDidUpdate → useEffect(() => {}, [state])
+
+componentWillUnmount → cleanup function inside useEffect
+
+Example concept:
+
+useEffect(() => {
+
+console.log("Mounted")
+
+return () => {
+console.log("Unmounted")
+}
+
+}, [])
+
+8. Class Components
+
+Before React 16.8 developers used class components.
+
+Example structure:
+
+class Test extends Component {
+
+constructor() {
+super()
+this.state = {count:0}
+}
+
+render() {
+return <h1>Hello</h1>
+}
+
+}
+
+Important Rules:
+
+Must extend Component
+
+render() method is mandatory
+
+State accessed using this.state
+
+State updated using this.setState()
+
+Example update:
+this.setState({count: this.state.count + 1})
+
+9. React Forms
+
+Forms use state to store input values.
+
+Example concept:
+
+const [formData, setFormData] = useState({
+email:"",
+password:""
+})
+
+Handling input change:
+
+const handleChange = (e) => {
+setFormData({
+...formData,
+[e.target.id]: e.target.value
+})
+}
+
+Explanation:
+
+...formData → copy previous state
+[e.target.id] → dynamic field update
+
+10. Form Submission
+
+Prevent page reload using preventDefault()
+
+Example concept:
+
+const handleSubmit = (e) => {
+e.preventDefault()
+console.log(formData)
+}
+
+11. React Router Link
+
+Used for navigation between pages without refreshing.
+
+Import:
+import { Link } from "react-router-dom"
+
+Example:
+
+<Link to="/signup">Register</Link>
+
+Advantages:
+
+Fast navigation
+
+No page reload
+
+SPA behavior
+
+12. Controlled Components
+
+Input fields controlled by React state.
+
+Example concept:
+
+<input value={formData.email} onChange={handleChange} />
+
+Benefits:
+
+Validation
+
+Full control over input
+
+Dynamic UI
+
+13. Password Validation Example
+
+Basic validation example:
+
+if (formData.password !== formData.confirmPassword) {
+alert("Passwords do not match")
+}
+
+Used in signup forms.
+
+14. Glassmorphism UI Design
+
+Your login and signup use Glassmorphism design.
+
+Important CSS properties:
+
+background: rgba(255,255,255,0.15)
+backdrop-filter: blur(12px)
+border-radius: 15px
+box-shadow: 0 8px 32px rgba(0,0,0,0.2)
+
+Effect:
+
+Frosted glass look
+
+Modern UI design
+
+Most Important React Points (Quick Revision)
+
+Component → UI building block
+
+Props → pass data between components
+
+State → store and manage data
+
+useState → manage state in functional components
+
+useEffect → handle lifecycle and side effects
+
+Link → navigate between pages
+
+preventDefault() → stop page reload in forms
+
+
+

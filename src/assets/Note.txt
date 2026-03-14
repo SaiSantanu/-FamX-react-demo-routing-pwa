@@ -1,0 +1,377 @@
+Login.jsx
+=================
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import "./Login.css";
+
+const Login = () => {
+  const [formData, setFormData] = useState({
+    email: "",
+    password: "",
+  });
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.id]: e.target.value,
+    });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    console.log("Login Data:", formData);
+  };
+
+  return (
+    <div className="login-wrapper">
+      <div className="login-card">
+        <h2>Login</h2>
+
+        <form onSubmit={handleSubmit}>
+          <label htmlFor="email">Email / User ID</label>
+          <input
+            id="email"
+            type="text"
+            value={formData.email}
+            onChange={handleChange}
+            required
+          />
+
+          <label htmlFor="password">Password</label>
+          <input
+            id="password"
+            type="password"
+            value={formData.password}
+            onChange={handleChange}
+            required
+          />
+
+          <button type="submit">Login</button>
+        </form>
+
+        <p>
+          If you don't have an account, please{" "}
+          <Link to="/signup">
+            <b>Register</b>
+          </Link>
+        </p>
+      </div>
+    </div>
+  );
+};
+
+export default Login;
+
+======================
+login.css
+======================
+.login-wrapper {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+}
+
+.login-card {
+  background: rgba(255, 255, 255, 0.15);  
+  backdrop-filter: blur(12px);            
+  -webkit-backdrop-filter: blur(12px);    
+
+  padding: 40px;
+  width: 320px;
+  border-radius: 15px;
+
+  border: 1px solid rgba(255, 255, 255, 0.3); 
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);  
+
+}
+
+
+.login-card h2 {
+  color: #1b71f9;
+  font-family: cursive;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.login-card p{
+  color: #1f2937;
+}
+
+.login-card form {
+  color: #3f0303;
+  display: flex;
+  flex-direction: column;
+}
+
+.login-card label {
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+
+.login-card input {
+  margin-bottom: 15px;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.login-card button {
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  background-color: #1f2937;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-card button:hover {
+  background-color: #374151;
+}
+
+======================
+signup.jsx
+======================
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import "./Signup.css";
+
+const Signup = () => {
+    const [formData, setFormData] = useState({
+        name: "",
+        email: "",
+        password: "",
+        confirmPassword: "",
+    });
+
+    const handleChange = (e) => {
+        setFormData({
+            ...formData,
+            [e.target.id]: e.target.value,
+        });
+    };
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+
+        if (formData.password !== formData.confirmPassword) {
+            alert("Passwords do not match!");
+            return;
+        }
+
+        console.log("Signup Data:", formData);
+    };
+
+    return (
+        <div className="signup-wrapper">
+            <div className="signup-card">
+                <h2>Create Account</h2>
+
+                <form onSubmit={handleSubmit}>
+                    <label htmlFor="name">Full Name</label>
+                    <input
+                        id="name"
+                        type="text"
+                        value={formData.name}
+                        onChange={handleChange}
+                        required
+                    />
+
+                    <label htmlFor="email">Email</label>
+                    <input
+                        id="email"
+                        type="email"
+                        value={formData.email}
+                        onChange={handleChange}
+                        required
+                    />
+
+                    <label htmlFor="password">Password</label>
+                    <input
+                        id="password"
+                        type="password"
+                        value={formData.password}
+                        onChange={handleChange}
+                        required
+                    />
+
+                    <label htmlFor="confirmPassword">Confirm Password</label>
+                    <input
+                        id="confirmPassword"
+                        type="password"
+                        value={formData.confirmPassword}
+                        onChange={handleChange}
+                        required
+                    />
+
+                    <button type="submit">Sign Up</button>
+                </form>
+                <p>
+                    Already have an account?{" "}
+                    <Link to="/login">
+                        <b>Login</b>
+                    </Link>
+                </p>
+            </div>
+        </div>
+    );
+};
+
+export default Signup;
+
+======================
+signup.css
+======================
+.signup-wrapper {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.signup-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    padding: 40px;
+    width: 350px;
+    border-radius: 15px;
+
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.signup-card h2 {
+    color: #1b71f9;
+    font-family: cursive;
+    text-align: center;
+    margin-bottom: 20px;
+}
+.signup-card p{
+    color: #1f2937;
+    text-align: center;
+}
+
+.signup-card form {
+    color: #3f0303;
+    display: flex;
+    flex-direction: column;
+}
+
+.signup-card input {
+    margin-bottom: 15px;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.signup-card button {
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background-color: #1f2937;
+    color: white;
+    cursor: pointer;
+}
+
+======================
+BasicProp.jsx  (5/05/26)
+======================
+function Check(props)
+{
+    return(
+        <h1 style={{textAlign:"center"}}>This is where we are checking props like {props.name} and {props.age}</h1>
+    )
+
+}
+export default Check;
+
+======================
+ClassComp.jsx (6/03/26)
+======================
+import { Component } from "react"
+
+class Test extends Component {
+    constructor() {
+        super();
+        this.state = {
+            count: 0
+        }
+    }
+
+
+    componentDidMount() {
+        alert("Component mounted! 🔥🔥🔥🔥🔥");
+    }
+
+    componentDidUpdate() {
+        alert("Component updated! 🌟🌟🌟🌟🌟");
+    }
+
+    componentWillUnmount() {
+        alert("Component will unmount! 🚨🚨🚨🚨🚨");
+    }
+
+    render() {
+        return (
+            <>
+                <h1>This is the content inside H1 but inside the Class not function</h1>
+                <button onClick={() => this.setState({ count: this.state.count + 1 })}>
+                    Click me! {this.state.count}
+                </button>
+            </>
+        )
+    }
+}
+
+export default Test
+
+// before 2025 it used
+//1. Class Component everytime
+//2. Extending Component class
+//3. Render method is mandatory and needs to be overridden
+//4. Constructor is needed to work with state and props
+//5. This keyword is used to access state, without this keyword we cannot access the props and state
+
+======================
+functionCompWithMounting.jsx (6/03/26)
+======================
+import { useEffect } from "react";
+import { useState } from "react";
+
+function Comp() {
+    const [count, setCount] = useState(0);
+    useEffect(() => {
+        alert("Component mounted! 🔥🔥🔥🔥🔥");
+        // return () =>{
+        //     const confirmation = window.confirm("Are you sure you want to leave?")
+        // }
+},[]);
+
+useEffect(() => {
+    alert("Component updated! 🌟🌟🌟🌟🌟");
+
+}, [count]);
+
+return(
+    <>
+    <h1>This is the content inside H1 but inside the Function not class </h1>
+    <button onClick={() => setCount(count + 1)}>Update Count: {count} </button>
+    </>
+)
+}
+export default Comp;
+
+// Component Life cycle Method
+
+//1. componentDidMount() : This Method is called after the component is rendered for the first time. (once)
+//2. componentDidUpdate() : This Method is called after the component is updated. (Every time it updates)
+//3. componentWillUnmount() : This Method is called before the component is unmounted and destroyed.(once) 
+//4. All these 3 functions are present and important for component class present inside "react" library.
+
+Important Notes
+***************
